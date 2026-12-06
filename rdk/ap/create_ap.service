@@ -1,0 +1,15 @@
+[Unit]
+Description=Create AP Service
+After=network.target NetworkManager.service
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+ExecStartPre=/bin/bash -c 'for i in $(seq 1 15); do [ -d /sys/class/net/wlan0 ] && break; sleep 1; done; rm -rf /tmp/create_ap.*.conf.* /tmp/create_ap.common.conf /tmp/create_ap.*.lock 2>/dev/null || true'
+ExecStart=/usr/bin/create_ap --config /etc/create_ap.conf
+KillSignal=SIGINT
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

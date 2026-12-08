@@ -40,6 +40,7 @@ if pgrep -f "inference_node" > /dev/null; then
 fi
 P=policies; M=motions
 WALK_MODEL="$RD/src/inference/robots/rpo/models/policy.onnx"
+[ -f "$WALK_MODEL" ] || WALK_MODEL="$P/policy_official_walk.onnx"
 [ -f "$WALK_MODEL" ] || WALK_MODEL="$P/walk.onnx"
 for f in $P/tracker.onnx $P/getup.onnx $P/flip.onnx "$WALK_MODEL" \
          $M/getup_back.npz $M/getup_front.npz $M/lafan_prone.npz $M/backflip_x.npz; do

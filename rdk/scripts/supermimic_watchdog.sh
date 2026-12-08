@@ -10,6 +10,7 @@ export FASTRTPS_DEFAULT_PROFILES_FILE="$RD/assets/rt_fastdds_profile.xml"
 cd /home/sunrise/supermimic_rpo/deploy_rpo || exit 1
 P=policies; M=motions
 WALK_MODEL="$RD/src/inference/robots/rpo/models/policy.onnx"
+[ -f "$WALK_MODEL" ] || WALK_MODEL="$P/policy_official_walk.onnx"
 [ -f "$WALK_MODEL" ] || WALK_MODEL="$P/walk.onnx"
 DANCES="$M/victory_dance_macarena_change_direction_R_001__A321.npz $M/dance_hiphop_hip_hop_iv_R_001__A320.npz $M/dance_latino_jive_sequence_R_002__A312.npz"
 

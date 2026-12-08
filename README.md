@@ -2,6 +2,12 @@
 
 RoboParty RPO（23-DoF 人形机器人）的 **Android Flutter 手机遥控器** 及 **RDK X5 端 Wi-Fi/ROS 2 桥接、SuperMimic 控制集成与 5 GHz AP 热点部署套件**。
 
+## 实机遥控演示
+
+[![RoboParty RPO 手机遥控实机演示（点击查看高清原视频）](./docs/media/demo_preview.gif)](./docs/media/demo.mp4)
+
+> 完整高清原视频（960×540 · 30 fps · H.264 含声音 · 28.4 s）：[点击查看 / 下载 `docs/media/demo.mp4`](./docs/media/demo.mp4)
+
 ## 手机遥控界面预览
 
 ![RoboParty RPO 手机遥控界面](./docs/images/controller_ui.jpg)
@@ -12,7 +18,11 @@ RoboParty RPO（23-DoF 人形机器人）的 **Android Flutter 手机遥控器**
 .
 ├── README.md
 ├── DEPLOY_GUIDE.md                   # 完整实机部署、5 GHz AP 配置与排查教程
-├── docs/images/controller_ui.jpg     # 手机遥控 App 实机界面截图
+├── docs/
+│   ├── images/controller_ui.jpg      # 手机遥控 App 实机界面截图
+│   └── media/
+│       ├── demo.mp4                  # 实机遥控高清演示视频（H.264，28.4 s）
+│       └── demo_preview.gif          # README 内联动图预览
 ├── rpo_mobile_controller/            # Flutter Android 横屏遥控 App
 │   ├── lib/
 │   │   ├── models/robot_state.dart   # 遥测、动作模式、电机检测与日志数据模型
